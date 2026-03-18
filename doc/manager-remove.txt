@@ -1,0 +1,39 @@
+*manager-remove.txt* Remove and Clean for manager.nvim Last Change: 2026-03-18
+
+==============================================================================
+INTRODUCTION                                         *manager-remove-intro*
+
+manager-remove is an extension for |manager.nvim|.
+It provides methods to delete plugin directories from the local disk.
+
+==============================================================================
+USAGE                                          *manager-remove-usage*
+
+>lua
+    local manager = require("manager.core").new()
+    require("manager.remove").setup(manager)
+
+    manager:clean()                  -- Delete all untracked plugins
+    manager:remove("telescope.nvim") -- Delete specific plugin
+<
+
+==============================================================================
+FUNCTIONS                                  *manager-remove-functions*
+
+manager:clean()                                      *manager:clean()*
+    Removes all directories in the plugin path that are NOT registered 
+    in the current session.
+
+manager:remove({id})                                 *manager:remove()*
+    Removes the directory of the plugin specified by `{id}`.
+    Sets the plugin status back to "new" after deletion.
+
+    {id} (string): Target plugin ID.
+
+==============================================================================
+LOGGING                                      *manager-remove-logging*
+
+Progress and errors are reported via |manager.logger|.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
